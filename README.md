@@ -130,7 +130,7 @@ In accordance with technical integrity guidelines (Report Chapter 4.1, Appendix 
 | Three-stage architecture & design spec | Documented | Detailed in Chapters 2–3 & Appendices A–L |
 | Hardware components & ₹1,280 BOM | Documented | Power supply/battery omitted from BOM |
 | 10 kΩ / 10 kΩ voltage-divider design | Documented (nominal math) | Multimeter verification before power-up required |
-| Prototype photographs (Figs. 4.1 & 4.2) | Referenced, **not embedded** | Original photos pending upload to [`Images/`](Images/README.md) |
+| Prototype photographs (Figs. 4.1 & 4.2) | **Included in [`Images/`](Images/README.md)** | 4 actual hackathon demo photos added (`dashboard.jpg`, `project_prototype.jpg`, `sensor_modules.jpg`, `prototype_demo.jpg`) |
 | Firmware source code (`.ino`/`.cpp`/UI) | **Not included** | Listed as intended design; see [`Source_Code/`](Source_Code/README.md) |
 | Complete pin-to-sensor wiring map | **Not specified** | Only ADC1 candidates (`GPIO32`, `GPIO34`, `GPIO35`) named |
 | Calibrated gas ppm measurements | **Not demonstrated** | Raw MOX responses only; no calibration curves |
@@ -291,6 +291,41 @@ $$
 
 ---
 
+---
+
+### Actual Prototype & Live Dashboard Photographs
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Images/dashboard.jpg" alt="Live ESP32-C3 Environmental & Rescue Probe Dashboard" width="100%"><br>
+      <sub><b>Live Dashboard (<code>192.168.4.1</code>)</b> — <code>ESP32-EnvMonitor</code> AP, gas, T/RH, and <code>92.8 dB</code> warning</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Images/sensor_modules.jpg" alt="Breadboard Sensor Modules Close-up" width="100%"><br>
+      <sub><b>Breadboard Sensor Modules</b> — MQ-135, MQ-7, DHT11, ESP32-C3, and INMP441 (<code>NORMAL</code>, <code>81.1 dB</code>)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Images/project_prototype.jpg" alt="Hackathon Prototype Demonstration" width="100%"><br>
+      <sub><b>Hackathon Demo Setup</b> — Live 60-sample telemetry trend and noise-level alert</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Images/prototype_demo.jpg" alt="Prototype Telemetry Capture" width="100%"><br>
+      <sub><b>Telemetry Capture</b> — <code>30.5 °C</code>, <code>55 %</code> RH, and <code>87.4 dB</code> sound reading</sub>
+    </td>
+  </tr>
+</table>
+
+> **Observed Hardware vs. Report Differences (Visible in Photos):**
+> - **Controller & AP:** The live dashboard displays **`ESP32-C3 Environmental & Rescue Probe`** (`AP: ESP32-EnvMonitor (WPA2, 192.168.4.1)`), matching Figure 4.1's caption rather than the report BOM's **ESP32 DevKit V1 (30-pin)**.
+> - **Microphone Module:** The dashboard & breadboard show an **`INMP441`** digital I2S microphone (`WS4 / SCK5 / SD6`) instead of the **MAX9814** analog AGC module described in the report.
+> - **Visible Dashboard Pin Map:** `MQ-135` (`GPIO0`), `MQ-7` (`GPIO1`), `DHT11` (`GPIO3`), `INMP441` (`WS4/SCK5/SD6`), `PWM Buzzer` (`GPIO7`), `Onboard Status LED` (`GPIO8`).
+> - **Assembly Form Factor:** The photos show a benchtop breadboard prototype rather than the 1.5 m Cat5 tether and 3 mm diffusive enclosure described for field-style deployment in the report.
+
+---
+
 ## 14. SAFE, CAUTION, and DANGER Status Indication
 
 The following thresholds are reproduced **verbatim** from Table 3.1 (page 9) of the project report:
@@ -448,8 +483,8 @@ Before publishing this repository publicly or submitting it for academic/interns
 
 | # | Discrepancy / Missing Item | Where Found | Recommended Action |
 | :---: | :--- | :--- | :--- |
-| 1 | **ESP32 DevKit V1 vs. ESP32-C3** | BOM/text (pp. 8, 10, 16) vs. Fig. 4.1 caption (p. 10) & Appendix G.5 (p. 17) | Confirm exact physical board used; update text/diagrams/code to match (note different GPIO/ADC pins on ESP32-C3). |
-| 2 | **Project photographs missing from PDF** | Page 10 (*Figs. 4.1 & 4.2 say "refer to original report"*) | Upload actual photos to [`Images/`](Images/README.md) as `project_prototype.jpg`, `sensor_modules.jpg`, `dashboard.jpg`, `team_photos.jpg`. |
+| 1 | **ESP32 DevKit V1 vs. ESP32-C3 & MAX9814 vs. INMP441** | BOM/text (pp. 8, 10, 16) vs. Fig. 4.1 caption & uploaded demo photos | Uploaded photos confirm **ESP32-C3** (`192.168.4.1`) and **INMP441** (`WS4/SCK5/SD6`) on the breadboard; align report text/BOM when updating the PDF. |
+| 2 | **Project photographs** | [`Images/`](Images/README.md) | **Resolved** — 4 actual hackathon demo photos added (`dashboard.jpg`, `project_prototype.jpg`, `sensor_modules.jpg`, `prototype_demo.jpg`). |
 | 3 | **Firmware source code not provided** | Not present in upload | Add verified `.ino`/`.cpp`/UI files into [`Source_Code/`](Source_Code/README.md) along with exact pin map. |
 | 4 | **CSE member contribution omitted in Sec. 5.1 & Appendix Q** | Title page/Q.1 list all 6 members incl. Sudeshna K (`26CS387`), but Sec. 5.1 & Q.2–Q.5 omit CSE | Add Sudeshna K's exact contribution to the team table and report before final submission. |
 | 5 | **Incomplete pin-to-sensor mapping** | Sec. 3.2 (p. 9), Appendix G.3 (p. 17) | Document exact GPIO connections for MQ-7, MQ-135, MAX9814, DHT11, LEDs, and buzzer. |
